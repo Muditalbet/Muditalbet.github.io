@@ -863,3 +863,52 @@ function initSectionAnimations() {
         }
     });
 }
+
+// Theme Toggle Functionality
+function initThemeToggle() {
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.querySelector('.theme-icon');
+    const body = document.body;
+    
+    // Always default to dark theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    
+    // Apply saved theme - default to dark
+    if (savedTheme === 'light') {
+        body.classList.add('light-theme');
+        themeIcon.textContent = '☀️';
+    } else {
+        body.classList.remove('light-theme');
+        themeIcon.textContent = '🌙';
+        // Ensure dark theme is default
+        localStorage.setItem('theme', 'dark');
+    }
+    
+    // Theme toggle event listener
+    themeToggle.addEventListener('click', () => {
+        const isLightTheme = body.classList.contains('light-theme');
+        
+        if (isLightTheme) {
+            // Switch to dark theme
+            body.classList.remove('light-theme');
+            themeIcon.textContent = '🌙';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            // Switch to light theme
+            body.classList.add('light-theme');
+            themeIcon.textContent = '☀️';
+            localStorage.setItem('theme', 'light');
+        }
+        
+        // Add a nice transition effect
+        body.style.transition = 'all 0.3s ease';
+        setTimeout(() => {
+            body.style.transition = '';
+        }, 300);
+    });
+}
+
+// Initialize theme toggle when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    initThemeToggle();
+});

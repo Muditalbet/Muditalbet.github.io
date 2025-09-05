@@ -10,13 +10,45 @@ html {
     font-size: 16px;
 }
 
+/* CSS Variables for Theme Management */
+:root {
+    /* Dark Theme (Current) */
+    --bg-primary: #1C3349;
+    --bg-secondary: #1F3A51;
+    --bg-card: #1F3A51;
+    --text-primary: #ffffff;
+    --text-secondary: #70736F;
+    --text-muted: #70736F;
+    --accent-primary: #C2A481;
+    --accent-secondary: #4B7093;
+    --accent-hover: #B1916F;
+    --border-color: #4B7093;
+    --shadow-color: rgba(75, 112, 147, 0.2);
+}
+
+/* Light Theme Variables */
+body.light-theme {
+    --bg-primary: #f5f7fa;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --text-primary: #2c3e50;
+    --text-secondary: #7f8c8d;
+    --text-muted: #95a5a6;
+    --accent-primary: #3498db;
+    --accent-secondary: #9b59b6;
+    --accent-hover: #2980b9;
+    --border-color: #bdc3c7;
+    --shadow-color: rgba(52, 152, 219, 0.15);
+}
+
 body {
     font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: var(--bg-primary);
     min-height: 100vh;
-    color: #333;
+    color: var(--text-primary);
     overflow-x: hidden;
     scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Animated Network Background */
@@ -34,6 +66,58 @@ body {
 
 .network-background.visible {
     opacity: 1;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-container {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--accent-primary);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    background: var(--accent-primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--accent-primary);
+}
+
+.theme-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
+}
+
+/* Light theme icon change */
+body.light-theme .theme-icon::before {
+    content: '☀️';
+}
+
+body.light-theme .theme-icon {
+    display: none;
+}
+
+body.light-theme .theme-toggle::after {
+    content: '☀️';
+    font-size: 1.5rem;
 }
 
 .network-svg {
@@ -237,11 +321,16 @@ body {
     writing-mode: vertical-rl;
     text-orientation: mixed;
     transform: rotate(180deg);
-    color: #2c3e50;
+    color: #ffffff;
     font-size: 0.9rem;
     font-weight: 400;
     letter-spacing: 1px;
     margin: 20px 0;
+}
+
+/* Light theme email text */
+body.light-theme .email-text {
+    color: #2c3e50;
 }
 
 .social-links {
@@ -258,22 +347,32 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(75, 112, 147, 0.3);
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
     text-decoration: none;
 }
 
 .social-link:hover {
-    background: rgba(52, 152, 219, 0.2);
+    background: rgba(194, 164, 129, 0.4);
     transform: scale(1.1);
 }
 
 .social-link svg {
     transition: fill 0.3s ease;
+    fill: #ffffff;
 }
 
 .social-link:hover svg {
+    fill: #C2A481;
+}
+
+/* Light theme social icons */
+body.light-theme .social-link svg {
+    fill: #2c3e50;
+}
+
+body.light-theme .social-link:hover svg {
     fill: #3498db;
 }
 
@@ -327,20 +426,30 @@ body {
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
 }
 
-/* Home section - black text */
+/* Home section - white text */
 .navbar.on-home-section .nav-link {
-    color: rgba(0, 0, 0, 0.9);
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+    color: var(--text-primary);
+    text-shadow: 0 1px 3px rgba(28, 51, 73, 0.7);
+}
+
+body.light-theme .navbar.on-home-section .nav-link {
+    color: #2c3e50;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
 }
 
 /* About and Projects sections - white text */
 .navbar.on-other-sections .nav-link {
-    color: rgba(255, 255, 255, 0.9);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    color: var(--text-primary);
+    text-shadow: 0 1px 3px rgba(28, 51, 73, 0.7);
+}
+
+body.light-theme .navbar.on-other-sections .nav-link {
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .nav-link:hover {
-    /* Removed color change - keep section-based colors */
+    /* Keep original text color - no color change on hover */
     text-shadow: inherit;
 }
 
@@ -351,25 +460,27 @@ body {
 
 /* Contact button highlighting */
 .contact-highlight {
-    background: rgba(52, 73, 94, 0.9);
-    color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    background: var(--accent-primary);
+    color: var(--bg-primary) !important;
+    text-shadow: none;
     box-shadow: 
-        0 4px 15px rgba(52, 73, 94, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 4px 15px rgba(194, 164, 129, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
     border-radius: 6px;
     transform: scale(1.02);
     transition: all 0.3s ease;
     border: none !important;
     outline: none !important;
+    font-weight: 600;
 }
 
 .contact-highlight:hover {
-    background: rgba(52, 73, 94, 1);
+    background: var(--accent-hover);
+    color: var(--bg-primary) !important;
     transform: scale(1.05);
     box-shadow: 
-        0 6px 20px rgba(52, 73, 94, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        0 6px 20px rgba(177, 145, 111, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 /* Contact button on light sections (About) */
@@ -429,25 +540,46 @@ body {
 
 /* Navbar styling for projects section */
 .on-projects-section .nav-link {
-    color: white;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(28, 51, 73, 0.7);
 }
 
 /* Light grey borders for projects section */
 .on-projects-section .nav-link::before {
-    background: #bdc3c7;
+    background: #70736F;
 }
 
 .on-projects-section .nav-link::after {
-    background: #bdc3c7;
+    background: #70736F;
 }
 
 .on-projects-section .border-left {
-    background: #bdc3c7;
+    background: #70736F;
 }
 
 .on-projects-section .border-right {
-    background: #bdc3c7;
+    background: #70736F;
+}
+
+/* Keep light grey borders in light theme for projects section */
+body.light-theme.on-projects-section .nav-link::before,
+body.light-theme .on-projects-section .nav-link::before {
+    background: #70736F;
+}
+
+body.light-theme.on-projects-section .nav-link::after,
+body.light-theme .on-projects-section .nav-link::after {
+    background: #70736F;
+}
+
+body.light-theme.on-projects-section .border-left,
+body.light-theme .on-projects-section .border-left {
+    background: #70736F;
+}
+
+body.light-theme.on-projects-section .border-right,
+body.light-theme .on-projects-section .border-right {
+    background: #70736F;
 }
 
 /* Contact button for projects section */
@@ -486,12 +618,17 @@ body {
     left: 0;
     width: 0;
     height: 2px;
-    background: #2c3e50;
+    background: #C2A481;
     transition: width 0.4s ease;
     z-index: 1;
     box-sizing: border-box;
     border: none;
     outline: none;
+}
+
+/* Light theme borders */
+body.light-theme .nav-link::before {
+    background: #1C3349;
 }
 
 /* Bottom border - expands right to left */
@@ -502,12 +639,16 @@ body {
     right: 0;
     width: 0;
     height: 2px;
-    background: #2c3e50;
+    background: #C2A481;
     transition: width 0.4s ease;
     z-index: 1;
     box-sizing: border-box;
     border: none;
     outline: none;
+}
+
+body.light-theme .nav-link::after {
+    background: #1C3349;
 }
 
 /* Left border - expands bottom to top */
@@ -517,13 +658,17 @@ body {
     left: 0;
     width: 2px;
     height: 0;
-    background: #2c3e50;
+    background: #C2A481;
     transition: height 0.4s ease;
     z-index: 1;
     box-sizing: border-box;
     border: none;
     outline: none;
     display: block;
+}
+
+body.light-theme .border-left {
+    background: #1C3349;
 }
 
 /* Right border - expands top to bottom */
@@ -533,13 +678,17 @@ body {
     right: 0;
     width: 2px;
     height: 0;
-    background: #2c3e50;
+    background: #C2A481;
     transition: height 0.4s ease;
     z-index: 1;
     box-sizing: border-box;
     border: none;
     outline: none;
     display: block;
+}
+
+body.light-theme .border-right {
+    background: #1C3349;
 }
 
 /* Animate all borders on hover */
@@ -582,7 +731,7 @@ body {
 .name {
     font-size: 8.75rem; /* 3.5rem * 2.5 = 8.75rem */
     font-weight: 300;
-    color: #2c3e50;
+    color: var(--text-primary);
     margin: 0;
     letter-spacing: 3px;
     position: relative;
@@ -1471,16 +1620,23 @@ body {
 
 /* Project Cards */
 .project-card {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-card);
     border-radius: 20px;
     overflow: hidden;
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     opacity: 0;
     transform: translateY(60px) rotateX(10deg);
     position: relative;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+/* Keep project cards dark in light theme */
+body.light-theme .project-card {
+    background: rgba(28, 51, 73, 0.95);
+    border: 1px solid rgba(194, 164, 129, 0.3);
+    box-shadow: 0 8px 32px rgba(28, 51, 73, 0.2);
 }
 
 .project-card.animate-in {
@@ -1603,14 +1759,18 @@ body {
     font-size: 1.4rem;
     font-weight: 600;
     margin-bottom: 0.8rem;
-    color: white;
-    background: linear-gradient(45deg, #3498db, #9b59b6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #ffffff;
+    border-bottom: 2px solid #C2A481;
+    padding-bottom: 0.5rem;
     opacity: 0;
     transform: translateY(20px);
     transition: all 0.8s ease-out;
+}
+
+/* Keep project title light in light theme since cards stay dark */
+body.light-theme .project-title {
+    color: #ffffff;
+    border-bottom: 2px solid #C2A481;
 }
 
 .project-title.animate-in {
@@ -1626,6 +1786,11 @@ body {
     opacity: 0;
     transform: translateY(15px);
     transition: all 0.8s ease-out 0.2s;
+}
+
+/* Keep project description light in light theme since cards stay dark */
+body.light-theme .project-description {
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .project-description.animate-in {
@@ -1814,7 +1979,7 @@ body {
 
 /* Footer Section */
 .footer-section {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    background: #1F3A51;
     color: #ffffff;
     padding: 80px 0 30px;
     margin-top: 0;
@@ -1829,7 +1994,7 @@ body {
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #ffffff40, transparent);
+    background: linear-gradient(90deg, transparent, #C2A481, transparent);
 }
 
 .footer-content {
@@ -1849,15 +2014,15 @@ body {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 15px;
-    background: linear-gradient(135deg, #ffffff, #bdc3c7);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #C2A481;
+    border-bottom: 3px solid #C2A481;
+    padding-bottom: 10px;
+    display: inline-block;
 }
 
 .footer-brand p {
     font-size: 1.1rem;
-    color: #bdc3c7;
+    color: #70736F;
     line-height: 1.6;
     max-width: 300px;
 }
@@ -1895,7 +2060,7 @@ body {
 }
 
 .footer-column a {
-    color: #95a5a6;
+    color: #4B7093;
     text-decoration: none;
     font-size: 0.95rem;
     transition: all 0.3s ease;
@@ -1904,7 +2069,7 @@ body {
 }
 
 .footer-column a:hover {
-    color: #ffffff;
+    color: #C2A481;
     transform: translateX(5px);
 }
 
@@ -1915,7 +2080,7 @@ body {
     left: 0;
     width: 0;
     height: 1px;
-    background: #bdc3c7;
+    background: #C2A481;
     transition: width 0.3s ease;
 }
 
@@ -1953,21 +2118,21 @@ body {
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(75, 112, 147, 0.3);
     border-radius: 50%;
-    color: #bdc3c7;
+    color: #ffffff;
     text-decoration: none;
     font-size: 1.2rem;
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(75, 112, 147, 0.3);
 }
 
 .social-icon:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
+    background: rgba(194, 164, 129, 0.4);
+    color: #C2A481;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(194, 164, 129, 0.2);
 }
 
 /* Footer responsive design */
