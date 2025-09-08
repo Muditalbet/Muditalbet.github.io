@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Get elements for the reveal animation
     const nameElement = document.querySelector('.name');
     const subtitleElement = document.querySelector('.subtitle');
+    const taglineElement = document.querySelector('.tagline');
     const topLine = document.querySelector('.reveal-line-top');
     const bottomLine = document.querySelector('.reveal-line-bottom');
     const navbar = document.querySelector('.navbar');
@@ -37,57 +38,36 @@ document.addEventListener('DOMContentLoaded', function() {
             nameElement.classList.add('revealed'); // Text reveals as lines separate
         }, 1100);
         
-        // Step 3: Fade in the subtitle
+        // Step 3: Fade in the tagline (appears right after name)
+        setTimeout(() => {
+            if (taglineElement) {
+                taglineElement.style.opacity = '1';
+                taglineElement.style.transform = 'translateY(0)';
+            }
+        }, 2000);
+        
+        // Step 4: Fade in the subtitle
         setTimeout(() => {
             subtitleElement.style.opacity = '1';
             subtitleElement.style.transform = 'translateY(0)';
-        }, 2200);
+        }, 2600);
         
-        // Step 4: Show navigation bar and email after animation completes
+        // Step 5: Show navigation bar and email after animation completes
         setTimeout(() => {
             navbar.classList.add('visible');
             pageEmail.classList.add('visible');
-        }, 2800);
+        }, 3000);
         
-        // Step 5: Start network background after name reveal completes
+        // Step 6: Start network background after name reveal completes
         setTimeout(() => {
             initNetworkBackground();
-        }, 3200);
+        }, 3400);
     }
     
     // Start the animation sequence
     startRevealAnimation();
     
-    // Add click event to name for interaction
-    nameElement.addEventListener('click', function() {
-        this.style.transform = 'scale(1.1)';
-        setTimeout(() => {
-            this.style.transform = 'scale(1)';
-        }, 200);
-    });
-    
-    // Optional: Replay animation on double-click
-    nameElement.addEventListener('dblclick', function() {
-        // Clear existing network first
-        const networkNodes = document.querySelector('.network-nodes');
-        const networkSvg = document.querySelector('.network-svg');
-        const dataPackets = document.querySelector('.data-packets');
-        if (networkNodes) networkNodes.innerHTML = '';
-        if (networkSvg) networkSvg.innerHTML = '';
-        if (dataPackets) dataPackets.innerHTML = '';
-        
-        // Reset all elements
-        nameElement.classList.remove('revealed');
-        topLine.classList.remove('expanded', 'separated');
-        bottomLine.classList.remove('expanded', 'separated');
-        subtitleElement.style.opacity = '0';
-        subtitleElement.style.transform = 'translateY(20px)';
-        navbar.classList.remove('visible'); // Hide navbar during replay
-        pageEmail.classList.remove('visible'); // Hide email during replay
-        
-        // Restart animation after a brief delay
-        setTimeout(startRevealAnimation, 200);
-    });
+    // Removed click and double-click events on name to prevent re-render and animation replay
 });
 
 // Network Background Animation System
